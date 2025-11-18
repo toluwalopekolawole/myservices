@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Services Pricing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #1a202c;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a202c;
+            margin-bottom: 40px;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            color: #1a202c;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 600;
+            border-bottom: 3px solid #2c5aa0;
+            padding-bottom: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            font-size: 13px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        th {
+            background: linear-gradient(135deg, #2c5aa0 0%, #1e3a5f 100%);
+            color: white;
+            padding: 14px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: #f7fafc;
+            transition: background-color 0.2s ease;
+        }
+
+        .service-name {
+            font-weight: 700;
+            color: #1a202c;
+            min-width: 140px;
+        }
+
+        .main-outcome {
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 8px;
+        }
+
+        .sub-outcomes {
+            margin: 8px 0;
+            padding-left: 18px;
+        }
+
+        .sub-outcome {
+            color: #4a5568;
+            font-size: 12px;
+            margin: 5px 0;
+            line-height: 1.4;
+        }
+
+        .sub-outcome::before {
+            content: "▸";
+            color: #2c5aa0;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .tools-box {
+            background: linear-gradient(135deg, #ebf4ff 0%, #f0f9ff 100%);
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #1e3a5f;
+            line-height: 1.5;
+            border-left: 4px solid #2c5aa0;
+            font-weight: 500;
+        }
+
+        .tools-list {
+            background: linear-gradient(135deg, #ebf4ff 0%, #f0f9ff 100%);
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            color: #1e3a5f;
+            line-height: 1.6;
+            border-left: 4px solid #2c5aa0;
+            font-weight: 500;
+        }
+
+        .pricing {
+            font-weight: 700;
+            color: #2d7a4a;
+            min-width: 70px;
+            text-align: center;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .duration {
+            color: #5a6c7d;
+            font-size: 12px;
+            min-width: 100px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                padding: 30px;
+            }
+            table {
+                font-size: 12px;
+            }
+            th {
+                padding: 11px;
+                font-size: 11px;
+            }
+            td {
+                padding: 11px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 12px;
+            }
+            .container {
+                padding: 20px;
+                border-radius: 10px;
+            }
+            h1 {
+                font-size: 24px;
+                margin-bottom: 28px;
+            }
+            h2 {
+                font-size: 16px;
+                margin-top: 28px;
+                margin-bottom: 14px;
+                padding-bottom: 10px;
+            }
+            table {
+                font-size: 11px;
+                margin-bottom: 20px;
+            }
+            th {
+                padding: 9px;
+                font-size: 10px;
+            }
+            td {
+                padding: 9px;
+            }
+            .service-name {
+                min-width: 100px;
+                font-size: 12px;
+            }
+            .main-outcome {
+                font-size: 12px;
+                margin-bottom: 6px;
+            }
+            .sub-outcome {
+                font-size: 11px;
+                margin: 4px 0;
+            }
+            .tools-box,
+            .tools-list {
+                font-size: 10px;
+                padding: 8px;
+                margin-top: 6px;
+                border-left-width: 3px;
+            }
+            .pricing {
+                font-size: 12px;
+                padding: 6px 10px;
+            }
+            .duration {
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 8px;
+            }
+            .container {
+                padding: 14px;
+            }
+            h1 {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+            table {
+                font-size: 10px;
+            }
+            th {
+                padding: 7px;
+                font-size: 9px;
+            }
+            td {
+                padding: 7px;
+            }
+            .service-name {
+                font-size: 11px;
+                min-width: 80px;
+            }
+            .tools-box,
+            .tools-list {
+                font-size: 9px;
+                padding: 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" id="content">
+        <h1>Business Services & Pricing</h1>
+        
+        <h2>Business & Strategy</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 16%;">Service</th>
+                    <th style="width: 32%;">Outcomes & Details</th>
+                    <th style="width: 22%;">Tools & Technology</th>
+                    <th style="width: 12%;">Duration</th>
+                    <th style="width: 13%;">Pricing</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="service-name">Business Development</td>
+                    <td>
+                        <div class="main-outcome">Tailored strategy to grow partnerships and revenue</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">Partnership identification & opportunity mapping</div>
+                            <div class="sub-outcome">Revenue funnel optimization</div>
+                            <div class="sub-outcome">Growth roadmap with KPIs</div>
+                            <div class="sub-outcome">Stakeholder outreach strategy</div>
+                        </div>
+                        <div class="tools-box">Tools: Salesforce CRM, Microsoft Excel/Power BI, ChatGPT, Claude, Manus Search, Google Sheets</div>
+                    </td>
+                    <td><div class="tools-list">• Salesforce CRM<br>• Microsoft Teams<br>• ChatGPT/Claude<br>• Power BI Analytics</div></td>
+                    <td class="duration">1–2 weeks</td>
+                    <td class="pricing">$500+</td>
+                </tr>
+                <tr>
+                    <td class="service-name">Strategic Planning</td>
+                    <td>
+                        <div class="main-outcome">Roadmap to achieve business objectives and sustainable growth</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">SWOT & competitive analysis</div>
+                            <div class="sub-outcome">3-5 year strategic roadmap</div>
+                            <div class="sub-outcome">Goal setting & milestone tracking</div>
+                            <div class="sub-outcome">Risk mitigation framework</div>
+                        </div>
+                        <div class="tools-box">Tools: ChatGPT, Claude, Microsoft Word/PowerPoint, Manus, Google Suite</div>
+                    </td>
+                    <td><div class="tools-list">• Microsoft 365<br>• ChatGPT/Claude<br>• Google Sheets<br>• Manus Search</div></td>
+                    <td class="duration">1–3 weeks</td>
+                    <td class="pricing">$600+</td>
+                </tr>
+                <tr>
+                    <td class="service-name">Market Research & Analysis</td>
+                    <td>
+                        <div class="main-outcome">In-depth market insights to inform decision-making</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">Market sizing & segmentation</div>
+                            <div class="sub-outcome">Trend analysis & forecasting</div>
+                            <div class="sub-outcome">Consumer behavior insights</div>
+                            <div class="sub-outcome">Actionable recommendations</div>
+                        </div>
+                        <div class="tools-box">Tools: Manus Search, ChatGPT, Claude, Google Sheets, Microsoft Excel</div>
+                    </td>
+                    <td><div class="tools-list">• Manus Search<br>• ChatGPT/Claude<br>• Google Analytics<br>• Power BI</div></td>
+                    <td class="duration">1–2 weeks</td>
+                    <td class="pricing">$450+</td>
+                </tr>
+                <tr>
+                    <td class="service-name">Competitive Analysis</td>
+                    <td>
+                        <div class="main-outcome">Clear understanding of competitors, market gaps, and opportunities</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">Competitor positioning & strategy mapping</div>
+                            <div class="sub-outcome">Market gap identification</div>
+                            <div class="sub-outcome">Differentiation opportunities</div>
+                            <div class="sub-outcome">Threat & opportunity assessment</div>
+                        </div>
+                        <div class="tools-box">Tools: Manus, ChatGPT, Claude, Salesforce, Google Suite</div>
+                    </td>
+                    <td><div class="tools-list">• Manus Search<br>• ChatGPT/Claude<br>• Google Sheets<br>• Salesforce</div></td>
+                    <td class="duration">1 week</td>
+                    <td class="pricing">$400+</td>
+                </tr>
+                <tr>
+                    <td class="service-name">Financial Analysis / FP&A</td>
+                    <td>
+                        <div class="main-outcome">Accurate financial insights, cashflow projections, and budgeting advice</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">Income statement & balance sheet analysis</div>
+                            <div class="sub-outcome">12-24 month cashflow forecasting</div>
+                            <div class="sub-outcome">Unit economics & profitability modeling</div>
+                            <div class="sub-outcome">Financial KPI dashboards</div>
+                        </div>
+                        <div class="tools-box">Tools: Microsoft Excel/Power BI, ChatGPT, Claude, Google Sheets</div>
+                    </td>
+                    <td><div class="tools-list">• Excel/Power BI<br>• ChatGPT/Claude<br>• Google Sheets<br>• Financial Modeling</div></td>
+                    <td class="duration">1–2 weeks</td>
+                    <td class="pricing">$550+</td>
+                </tr>
+                <tr>
+                    <td class="service-name">Budgeting & Forecasting</td>
+                    <td>
+                        <div class="main-outcome">Optimized budgets and realistic forecasts</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">Zero-based budgeting framework</div>
+                            <div class="sub-outcome">Quarterly & annual forecasts</div>
+                            <div class="sub-outcome">Variance analysis & scenario planning</div>
+                            <div class="sub-outcome">Budget tracking dashboards</div>
+                        </div>
+                        <div class="tools-box">Tools: Microsoft Excel/Power BI, Google Sheets, ChatGPT</div>
+                    </td>
+                    <td><div class="tools-list">• Excel/Power BI<br>• Google Sheets<br>• ChatGPT/Claude</div></td>
+                    <td class="duration">1 week</td>
+                    <td class="pricing">$350+</td>
+                </tr>
+                <tr>
+                    <td class="service-name">Partnership & Stakeholder Management</td>
+                    <td>
+                        <div class="main-outcome">Strategy to secure, manage, and optimize partnerships</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">Partnership identification & outreach</div>
+                            <div class="sub-outcome">Negotiation strategy & terms optimization</div>
+                            <div class="sub-outcome">Relationship management framework</div>
+                            <div class="sub-outcome">Partner performance tracking</div>
+                        </div>
+                        <div class="tools-box">Tools: Salesforce, Microsoft Teams, ChatGPT, Claude, Google Suite</div>
+                    </td>
+                    <td><div class="tools-list">• Salesforce CRM<br>• Microsoft Teams<br>• ChatGPT/Claude<br>• Google Docs</div></td>
+                    <td class="duration">2–3 weeks</td>
+                    <td class="pricing">$500+</td>
+                </tr>
+                <tr>
+                    <td class="service-name">Revenue Growth Strategies</td>
+                    <td>
+                        <div class="main-outcome">Actionable plans to increase revenue streams</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">New revenue stream identification</div>
+                            <div class="sub-outcome">Pricing strategy & optimization</div>
+                            <div class="sub-outcome">Upsell & cross-sell playbooks</div>
+                            <div class="sub-outcome">Go-to-market execution plan</div>
+                        </div>
+                        <div class="tools-box">Tools: Salesforce, ChatGPT, Claude, Power BI, Manus</div>
+                    </td>
+                    <td><div class="tools-list">• Salesforce<br>• Power BI<br>• ChatGPT/Claude<br>• Manus Search</div></td>
+                    <td class="duration">2 weeks</td>
+                    <td class="pricing">$600+</td>
+                </tr>
+                <tr>
+                    <td class="service-name">Proposal Writing & Pitch Decks</td>
+                    <td>
+                        <div class="main-outcome">Compelling proposals and investor-ready decks</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">Customized investor pitch decks</div>
+                            <div class="sub-outcome">Executive summaries & proposals</div>
+                            <div class="sub-outcome">Narrative crafting & messaging</div>
+                            <div class="sub-outcome">Design & visual storytelling</div>
+                        </div>
+                        <div class="tools-box">Tools: Microsoft PowerPoint, ChatGPT, Claude, Google Slides</div>
+                    </td>
+                    <td><div class="tools-list">• PowerPoint<br>• ChatGPT/Claude<br>• Google Slides<br>• Design Tools</div></td>
+                    <td class="duration">1 week</td>
+                    <td class="pricing">$400+</td>
+                </tr>
+                <tr>
+                    <td class="service-name">Business Process Improvement</td>
+                    <td>
+                        <div class="main-outcome">Optimized workflows and efficiency gains</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">Process mapping & bottleneck analysis</div>
+                            <div class="sub-outcome">Automation opportunity identification</div>
+                            <div class="sub-outcome">Implementation roadmap</div>
+                            <div class="sub-outcome">ROI & efficiency metrics</div>
+                        </div>
+                        <div class="tools-box">Tools: Microsoft Visio, ChatGPT, Claude, Excel, Salesforce</div>
+                    </td>
+                    <td><div class="tools-list">• Visio/Excel<br>• ChatGPT/Claude<br>• Salesforce<br>• Power BI</div></td>
+                    <td class="duration">1–2 weeks</td>
+                    <td class="pricing">$450+</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Project & Operations Management</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 16%;">Service</th>
+                    <th style="width: 32%;">Outcomes & Details</th>
+                    <th style="width: 22%;">Tools & Technology</th>
+                    <th style="width: 12%;">Duration</th>
+                    <th style="width: 13%;">Pricing</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="service-name">Project Planning & Coordination</td>
+                    <td>
+                        <div class="main-outcome">Well-structured project plans and timelines</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">Detailed project scope & charter</div>
+                            <div class="sub-outcome">Gantt charts & milestone tracking</div>
+                            <div class="sub-outcome">Resource allocation & budget planning</div>
+                            <div class="sub-outcome">Risk management plan</div>
+                        </div>
+                        <div class="tools-box">Tools: Microsoft Project, Teams, ChatGPT, Claude, Excel</div>
+                    </td>
+                    <td><div class="tools-list">• MS Project<br>• Microsoft Teams<br>• ChatGPT/Claude<br>• Excel</div></td>
+                    <td class="duration">1–2 weeks</td>
+                    <td class="pricing">$400+</td>
+                </tr>
+                <tr>
+                    <td class="service-name">Workflow Optimization</td>
+                    <td>
+                        <div class="main-outcome">Streamlined processes for higher productivity</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">Current workflow analysis</div>
+                            <div class="sub-outcome">Bottleneck identification & removal</div>
+                            <div class="sub-outcome">Automation & tool integration</div>
+                            <div class="sub-outcome">Productivity KPI improvements</div>
+                        </div>
+                        <div class="tools-box">Tools: Microsoft 365, ChatGPT, Claude, Power Automate, Salesforce</div>
+                    </td>
+                    <td><div class="tools-list">• Power Automate<br>• ChatGPT/Claude<br>• Salesforce<br>• Microsoft 365</div></td>
+                    <td class="duration">1 week</td>
+                    <td class="pricing">$350+</td>
+                </tr>
+                <tr>
+                    <td class="service-name">Operations Management</td>
+                    <td>
+                        <div class="main-outcome">End-to-end operations efficiency improvements</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">Operational audit & assessment</div>
+                            <div class="sub-outcome">Systems & process integration</div>
+                            <div class="sub-outcome">Performance dashboards & monitoring</div>
+                            <div class="sub-outcome">Continuous improvement framework</div>
+                        </div>
+                        <div class="tools-box">Tools: Salesforce, Microsoft Excel/Power BI, ChatGPT, Claude</div>
+                    </td>
+                    <td><div class="tools-list">• Salesforce<br>• Power BI<br>• ChatGPT/Claude<br>• Excel</div></td>
+                    <td class="duration">2–3 weeks</td>
+                    <td class="pricing">$500+</td>
+                </tr>
+                <tr>
+                    <td class="service-name">Team Leadership & Mentorship</td>
+                    <td>
+                        <div class="main-outcome">Better team performance and engagement</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">Leadership coaching & strategy sessions</div>
+                            <div class="sub-outcome">Team performance assessments</div>
+                            <div class="sub-outcome">Development plans & training</div>
+                            <div class="sub-outcome">Culture & engagement improvement</div>
+                        </div>
+                        <div class="tools-box">Tools: Microsoft Teams, ChatGPT, Claude, Google Suite</div>
+                    </td>
+                    <td><div class="tools-list">• Microsoft Teams<br>• ChatGPT/Claude<br>• Google Meet</div></td>
+                    <td class="duration">Ongoing / 1 month</td>
+                    <td class="pricing">$600+</td>
+                </tr>
+                <tr>
+                    <td class="service-name">Remote Collaboration Tools</td>
+                    <td>
+                        <div class="main-outcome">Setup & optimization of Slack, Teams, Zoom, Asana, Trello, Notion</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">Tool selection & integration strategy</div>
+                            <div class="sub-outcome">Complete setup & configuration</div>
+                            <div class="sub-outcome">Team training & documentation</div>
+                            <div class="sub-outcome">Ongoing support & optimization</div>
+                        </div>
+                        <div class="tools-box">Tools: Microsoft Teams/Slack, Asana, Trello, Notion, Zoom, ChatGPT</div>
+                    </td>
+                    <td><div class="tools-list">• Teams/Slack<br>• Asana/Trello<br>• Notion<br>• Zoom</div></td>
+                    <td class="duration">1 week</td>
+                    <td class="pricing">$300+</td>
+                </tr>
+                <tr>
+                    <td class="service-name">Event & Campaign Coordination</td>
+                    <td>
+                        <div class="main-outcome">Seamless campaign or event execution</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">Event/campaign strategy & planning</div>
+                            <div class="sub-outcome">Budget management & vendor coordination</div>
+                            <div class="sub-outcome">Marketing collateral & communications</div>
+                            <div class="sub-outcome">Post-event analysis & ROI tracking</div>
+                        </div>
+                        <div class="tools-box">Tools: Salesforce, Microsoft 365, Google Suite, ChatGPT, Claude</div>
+                    </td>
+                    <td><div class="tools-list">• Salesforce<br>• Microsoft 365<br>• Google Suite<br>• ChatGPT/Claude</div></td>
+                    <td class="duration">Variable</td>
+                    <td class="pricing">$400+</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Industry-Specific / Media Expertise</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 16%;">Service</th>
+                    <th style="width: 32%;">Outcomes & Details</th>
+                    <th style="width: 22%;">Tools & Technology</th>
+                    <th style="width: 12%;">Duration</th>
+                    <th style="width: 13%;">Pricing</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="service-name">Media Market Research</td>
+                    <td>
+                        <div class="main-outcome">Insights on media trends, audience, and competitors</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">Media landscape & trend analysis</div>
+                            <div class="sub-outcome">Audience segmentation & behavior</div>
+                            <div class="sub-outcome">Competitive media positioning</div>
+                            <div class="sub-outcome">Strategic recommendations</div>
+                        </div>
+                        <div class="tools-box">Tools: Manus, ChatGPT, Claude, Google Analytics, Power BI</div>
+                    </td>
+                    <td><div class="tools-list">• Manus Search<br>• ChatGPT/Claude<br>• Google Analytics<br>• Power BI</div></td>
+                    <td class="duration">1–2 weeks</td>
+                    <td class="pricing">$500+</td>
+                </tr>
+                <tr>
+                    <td class="service-name">Audience Growth Strategies</td>
+                    <td>
+                        <div class="main-outcome">Plans to grow reach and engagement</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">Audience analysis & segmentation</div>
+                            <div class="sub-outcome">Content strategy & distribution plan</div>
+                            <div class="sub-outcome">Engagement optimization tactics</div>
+                            <div class="sub-outcome">Growth metrics & tracking framework</div>
+                        </div>
+                        <div class="tools-box">Tools: ChatGPT, Claude, Google Analytics, Salesforce, Power BI</div>
+                    </td>
+                    <td><div class="tools-list">• ChatGPT/Claude<br>• Google Analytics<br>• Salesforce<br>• Power BI</div></td>
+                    <td class="duration">2 weeks</td>
+                    <td class="pricing">$450+</td>
+                </tr>
+                <tr>
+                    <td class="service-name">Streaming & Digital Content Platforms</td>
+                    <td>
+                        <div class="main-outcome">YouTube, Spotify, TikTok optimization strategy</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">Platform-specific strategy & optimization</div>
+                            <div class="sub-outcome">Algorithm & discoverability tactics</div>
+                            <div class="sub-outcome">Monetization & revenue optimization</div>
+                            <div class="sub-outcome">Performance analytics & reporting</div>
+                        </div>
+                        <div class="tools-box">Tools: ChatGPT, Claude, Google Analytics, Power BI, Manus</div>
+                    </td>
+                    <td><div class="tools-list">• ChatGPT/Claude<br>• Google Analytics<br>• Power BI<br>• Manus</div></td>
+                    <td class="duration">1–2 weeks</td>
+                    <td class="pricing">$400+</td>
+                </tr>
+                <tr>
+                    <td class="service-name">Music & Entertainment Industry Insights</td>
+                    <td>
+                        <div class="main-outcome">Understanding industry dynamics, monetization, and trends</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">Industry structure & business models</div>
+                            <div class="sub-outcome">Monetization pathways & best practices</div>
+                            <div class="sub-outcome">Emerging trends & opportunities</div>
+                            <div class="sub-outcome">Strategic positioning recommendations</div>
+                        </div>
+                        <div class="tools-box">Tools: Manus, ChatGPT, Claude, Google Suite, Power BI</div>
+                    </td>
+                    <td><div class="tools-list">• Manus Search<br>• ChatGPT/Claude<br>• Google Suite<br>• Power BI</div></td>
+                    <td class="duration">1–2 weeks</td>
+                    <td class="pricing">$500+</td>
+                </tr>
+                <tr>
+                    <td class="service-name">Content Monetization Strategies</td>
+                    <td>
+                        <div class="main-outcome">Maximize revenue from digital content</div>
+                        <div class="sub-outcomes">
+                            <div class="sub-outcome">Multi-revenue stream identification</div>
+                            <div class="sub-outcome">Sponsorship & partnership opportunities</div>
+                            <div class="sub-outcome">Pricing & packaging strategy</div>
+                            <div class="sub-outcome">Revenue forecasting & tracking</div>
+                        </div>
+                        <div class="tools-box">Tools: ChatGPT, Claude, Salesforce, Power BI, Google Analytics</div>
+                    </td>
+                    <td><div class="tools-list">• ChatGPT/Claude<br>• Salesforce<br>• Power BI<br>• Google Analytics</div>
